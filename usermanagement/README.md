@@ -46,11 +46,10 @@ A Java Full Stack web application for managing user accounts.
 - Add automated tests.
 
 
+## Screenshots
 
+### Login Page
+![Login Page](screenshot/login.png)
 
-
-
-
-
-
-
+### Dashboard
+![Dashboard](screenshot/dashboard.png)
