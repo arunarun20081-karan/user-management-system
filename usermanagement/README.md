@@ -24,13 +24,16 @@ A Java Full Stack web application for managing user accounts.
 4. Run the Spring Boot application.
 5. Open `http://localhost:8080` in the browser.
 
-| Method | Endpoint | Description |
+## API Endpoints
 
-- GET /users — View all users
-- POST /users — Add a new user
-- PUT /users/{id} — Update a user
-- DELETE /users/{id} — Delete a user
-- POST /users/login — User login
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | /users | View all users |
+| POST | /users | Add a new user |
+| PUT | /users/{id} | Update a user |
+| DELETE | /users/{id} | Delete a user |
+| POST | /users/login | User login |
+
 
 ## Project Structure
 - controller: Handles API requests
