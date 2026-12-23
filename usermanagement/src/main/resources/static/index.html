@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>User Management System</title>
+		<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <h1>User Management System</h1>
+
+    <form id="userForm" style="display:none;">
+        <input type="text" id="name" placeholder="Enter Name" required>
+        <input type="email" id="email" placeholder="Enter Email" required>
+		<input type="password" id="password" placeholder="Enter Password" required>
+        <button type="submit">Add User</button>
+    </form>
+	
+
+	
+	
+	<div id="userSection" style="display:none;">
+		
+		<div id="dashboard" style="display:none;">
+		    <h2>Welcome, <span id="welcomeName"></span>!</h2>
+			<p>Name: <span id="dashboardName"></span></p>
+			<p>Email: <span id="dashboardEmail"></span></p>
+		</div>
+		 
+		<button id="logoutBtn" style="display:none;">
+		    Logout
+		</button>
+
+	    <h2>User List</h2>
+		
+
+	    <input type="text" id="searchInput"
+	           placeholder="Search User by Name">
+
+	    <div id="userList"></div>
+	</div>
+	<h2>Login Page</h2>
+
+	<form id="loginForm">
+	    <input type="email" id="loginEmail" placeholder="Enter Email" required>
+	    <br><br>
+
+	    <input type="password" id="loginPassword" placeholder="Enter Password" required>
+	    <br><br>
+
+	    <button type="submit">Login</button>
+	</form>
+	<button type="button" id="backToLoginBtn" style="display:none;">
+	    Back to Login
+	</button>
+	<p>New user?</p>
+	<button type="button" id="registerBtn">Register</button>
+	  
+	
+
+	 
+	<button id="logoutBtn" style="display:none;">
+	    Logout
+	</button>
+						
+	                
+	       
+
+
+	
+	<script>
+	const apiUrl = "http://localhost:8080/users";
+
+	
+	async function loadUsers() {
+	    const response = await fetch(apiUrl);
+	    users = await response.json();
+
+	    const userList = document.getElementById("userList");
+	    userList.innerHTML = "";
+
+	    users.forEach(user => {
+	        userList.innerHTML += `
+	            <div>
+	                ID: ${user.id}
+	                Name: ${user.name}
+	                Email: ${user.email}
+	                <button onclick="editUser(${user.id}, '${user.name}', '${user.email}')">Edit</button>
+	                <button onclick="deleteUser(${user.id})">Delete</button>
+	            </div>
+	            <br>
+	        `;
+	    });
+	} 
+	async function editUser(id, name, email) {
+
+	    const newName = prompt("Enter new name:", name);
+	    const newEmail = prompt("Enter new email:", email);
+
+	    if (newName && newEmail) {
+
+	        await fetch(`${apiUrl}/${id}`, {
+	            method: "PUT",
+	            headers: {
+	                "Content-Type": "application/json"
+	            },
+	            body: JSON.stringify({
+	                name: newName,
+	                email: newEmail
+	            })
+	        });
+
+	        loadUsers();
+	    }
+	}
+	
+
+	async function deleteUser(id) {
+	    if (confirm("Are you sure you want to delete this user?")) {
+	        await fetch(`${apiUrl}/${id}`, {
+	            method: "DELETE"
+	        });
+
+	        loadUsers();
+	    }
+	}
+
+	loadUsers();
+	
+	const form = document.getElementById("userForm");
+
+	form.addEventListener("submit", async function(event) {
+	    event.preventDefault();
+
+	    const name = document.getElementById("name").value;
+	    const email = document.getElementById("email").value;
+		const password=document.getElementById("password").value;
+		
+
+	    const user = {
+	        name: name,
+	        email: email,
+			password:password
+	    };
+		
+
+	    const response = await fetch("http://localhost:8080/users", {
+	        method: "POST",
+	        headers: {
+	            "Content-Type": "application/json"
+	        },
+	        body: JSON.stringify(user)
+	    });
+
+	    if (response.ok) {
+	        alert("User Added Successfully!");
+			document.getElementById("backToLoginBtn").style.display = "none";
+			document.getElementById("userForm").style.display = "none";
+			document.getElementById("loginForm").style.display = "block";
+	        form.reset();
+	        loadUsers();
+	    } else {
+			const errorData=await response.text();
+	        alert(errorData);
+	    }
+	
+	
+	document.getElementById("searchInput").addEventListener("input", function() {
+
+	    let searchValue = this.value.toLowerCase();
+
+	    let userItems = document.getElementById("userList").children;
+
+	    for (let item of userItems) {
+	        if (item.textContent.toLowerCase().includes(searchValue)) {
+	            item.style.display = "";
+	        } else {
+	            item.style.display = "none";
+	        }
+	    }
+      
+	});
+	
+
+
+
+});
+
+
+document.getElementById("loginForm").addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    console.log("LOGIN EVENT STARTED");
+
+    let email = document.getElementById("loginEmail").value;
+    let password = document.getElementById("loginPassword").value;
+
+    try {
+        const response = await fetch("http://localhost:8080/users/login", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                email: email,
+                password: password
+            })
+        });
+
+        const data = await response.json();
+
+        console.log("Server Response:", data);
+        alert(data.message);
+		
+		
+		if (data.message === "Login successful") {
+			document.getElementById("userForm").style.display = "block";
+			document.getElementById("userSection").style.display = "block";
+		    document.getElementById("logoutBtn").style.display = "block";
+		    document.getElementById("dashboard").style.display = "block";
+		    document.getElementById("loginForm").style.display = "none";
+
+		    document.getElementById("dashboardName").textContent = data.name;
+			document.getElementById("welcomeName").textContent = data.name;
+		    document.getElementById("dashboardEmail").textContent = data.email;
+		}
+
+    } catch (error) {
+        console.log("Login Error:", error);
+        alert("Login failed. Check the console.");
+    }
+
+});
+
+   
+	
+	document.getElementById("logoutBtn").addEventListener("click", function() {
+		
+		document.getElementById("userForm").style.display = "none";
+        document.getElementById("userSection").style.display = "none";
+	    document.getElementById("logoutBtn").style.display = "none";
+		document.getElementById("dashboard").style.display = "none";
+
+		document.getElementById("loginForm").style.display = "block";
+		document.getElementById("registerBtn").style.display = "inline-block";
+		document.getElementById("backToLoginBtn").style.display = "none";
+
+	    document.getElementById("loginForm").reset();
+
+	    alert("Logout successful!");
+
+	});
+
+   
+	document.getElementById("registerBtn").addEventListener("click", function() {
+
+	    document.getElementById("loginForm").style.display = "none";
+	    document.getElementById("registerBtn").style.display = "none";
+	    document.getElementById("userForm").style.display = "block";
+		document.getElementById("backToLoginBtn").style.display = "inline-block";
+
+	});
+	
+	document.getElementById("backToLoginBtn").addEventListener("click", function() {
+	    document.getElementById("userForm").reset();
+	    document.getElementById("userForm").style.display = "none";
+	    document.getElementById("backToLoginBtn").style.display = "none";
+	    document.getElementById("loginForm").style.display = "block";
+	    document.getElementById("registerBtn").style.display = "inline-block";
+	});
+</script>	 
+</body>
+</html>
+
+
+
