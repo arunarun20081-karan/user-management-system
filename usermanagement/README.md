@@ -48,7 +48,13 @@ A Java Full Stack web application for managing user accounts.
 - Add pagination to the user list.
 - Add automated tests.
 
+## Screenshots
 
+### Login Page
+![Login Page](login.png.png)
+
+### Dashboard
+![Dashboard](dashboard.png)
 
 
 
