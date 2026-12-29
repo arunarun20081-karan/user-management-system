@@ -1,55 +1,40 @@
 # User Management System
 
-A Java Full Stack web application for managing user accounts.
+## Project Overview
+A Java Full Stack web application to manage user information with secure registration and login functionality.
 
 ## Technologies Used
 - Java 21
 - Spring Boot
 - Spring Data JPA
 - MySQL
-- HTML, CSS and JavaScript
+- HTML
+- CSS
+- JavaScript
+- BCrypt Password Encryption
+- Postman
 - Eclipse IDE
 
 ## Features
-- User registration
-- Login and logout
-- User dashboard
-- Add, view, edit and delete users
-- Search users by name
+- User Registration
+- Secure Login
+- Password Encryption
+- User Dashboard
+- Add, View, Edit and Delete Users
+- Search Users
+- Duplicate Email Validation
+- Input Validation
 
-## How to Run
-1. Install Java 21 and MySQL.
-2. Configure the MySQL database connection in `application.properties`.
-3. Open the project in Eclipse.
-4. Run the Spring Boot application.
-5. Open `http://localhost:8080` in the browser.
+## API Endpoints
+- GET /users
+- GET /users/{id}
+- POST /users
+- PUT /users/{id}
+- DELETE /users/{id}
+- POST /users/login
 
-| Method | Endpoint | Description |
+## Database
+MySQL - usermanagement_db
 
-- GET /users — View all users
-- POST /users — Add a new user
-- PUT /users/{id} — Update a user
-- DELETE /users/{id} — Delete a user
-- POST /users/login — User login
-
-## Project Structure
-- controller: Handles API requests
-- service: Contains business logic
-- repository: Communicates with MySQL
-- model: Defines the User entity
-- static: Contains the frontend files
-- application.properties: Database configuration
-
-## Future Enhancements
-- Add role-based access for admin and users.
-- Add pagination to the user list.
-- Add automated tests.
-
-
-## Screenshots
-
-### Login Page
-![Login Page](screenshot/login.png)
-
-### Dashboard
-![Dashboard](screenshot/dashboard.png)
+## Author
+Arun Kumar

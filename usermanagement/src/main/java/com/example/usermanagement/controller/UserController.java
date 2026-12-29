@@ -8,10 +8,13 @@ import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.server.ResponseStatusException;
 
 import com.example.usermanagement.model.User;
 import com.example.usermanagement.service.UserService;
 import java.util.Map;
+import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/users")
@@ -27,14 +30,9 @@ import java.util.Map;
 	  
     
     @PostMapping
-    	public User addUser(@RequestBody User user) {
-
-        System.out.println("Before Save: " + user.getPassword());
+    	public User addUser( @Valid @RequestBody User user) {
 
         User savedUser = userService.saveUser(user);
-
-        System.out.println("After Save: " + savedUser.getPassword());
-
         return savedUser;
     }
     
@@ -55,7 +53,7 @@ import java.util.Map;
  // Update User
     @PutMapping("/{id}")
     public User updateUser(@PathVariable Long id,
-                           @RequestBody User user) {
+                            @Valid @RequestBody User user) {
         
         return userService.updateUser(id,user);
     }
@@ -72,6 +70,14 @@ import java.util.Map;
 
     String email = request.get("email");
     String password = request.get("password");
+    if (email == null || password == null ||
+    	    email.isBlank() || password.isBlank()) {
+
+    	    throw new ResponseStatusException(
+    	        HttpStatus.BAD_REQUEST,
+    	        "Email and password are required"
+    	    );
+    	}
 
     boolean success = userService.login(email, password);
 

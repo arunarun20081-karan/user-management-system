@@ -39,23 +39,45 @@ public class UserService {
 
     // View User By ID
     public User getUserById(Long id) {
-        return userRepository.findById(id).orElse(null);
+        return userRepository.findById(id)
+            .orElseThrow(() -> new ResponseStatusException(
+                HttpStatus.NOT_FOUND, "User not found"));
     }
     public User updateUser(Long id, User newUser) {
-        User existingUser = userRepository.findById(id).orElseThrow();
+
+        User existingUser = userRepository.findById(id)
+            .orElseThrow(() -> new ResponseStatusException(
+                HttpStatus.NOT_FOUND, "User not found"));
+
+        userRepository.findByEmail(newUser.getEmail())
+            .ifPresent(user -> {
+                if (!user.getId().equals(id)) {
+                    throw new ResponseStatusException(
+                        HttpStatus.BAD_REQUEST,
+                        "Email already exists"
+                    );
+                }
+            });
 
         existingUser.setName(newUser.getName());
         existingUser.setEmail(newUser.getEmail());
 
-        if (newUser.getPassword() != null && !newUser.getPassword().isEmpty()) {
-            existingUser.setPassword(passwordEncoder.encode(newUser.getPassword()));
+        if (newUser.getPassword() != null &&
+            !newUser.getPassword().isEmpty()) {
+            existingUser.setPassword(
+                passwordEncoder.encode(newUser.getPassword()));
         }
 
         return userRepository.save(existingUser);
     }
+
     // Delete User
     public void deleteUser(Long id) {
-        userRepository.deleteById(id);   
+        User user = userRepository.findById(id)
+            .orElseThrow(() -> new ResponseStatusException(
+                HttpStatus.NOT_FOUND, "User not found"));
+
+        userRepository.delete(user);
     }
     
     public boolean login(String email, String password) {
