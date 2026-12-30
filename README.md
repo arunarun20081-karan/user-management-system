@@ -36,3 +36,10 @@ MySQL - usermanagement_db
 
 ## Author
 Arun Kumar
+
+## Project Screenshots
+### Login Page
+![Login Page](login.png)
+
+### Dashboard
+![Dashboard](dashboard.png)
