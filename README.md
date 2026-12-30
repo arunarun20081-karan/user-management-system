@@ -40,9 +40,9 @@ Arun Kumar
 ## Project Screenshots
 
 ### Login Page
-![Login Page](loginpng.png)
+![Login Page](usermanagement/screenshot/loginpng.png)
 
 ### Dashboard
-![Dashboard](dashboard.png)
+![Dashboard](usermanagement/screenshot/dashboard.png)
 
 
